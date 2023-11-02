@@ -13,5 +13,6 @@
 
 ## Roadmap
 
+- [x] render fragment shader files
 - [ ] models: cgns import
 - [ ] upload render to shadertoy functionality
