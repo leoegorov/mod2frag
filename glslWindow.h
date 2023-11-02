@@ -1,0 +1,35 @@
+#pragma once
+
+// C++ Standard Libraries
+#include <iostream>
+// Third-party library
+// #include <SDL2/SDL.h>  // win/linux
+#include <SDL.h>  // mac
+// Include GLAD
+#include <glad/glad.h>
+// #include "tinyfiledialogs.h"
+#include <fstream>
+#include <sstream>
+#include <string>
+
+#include "imgui.h"
+
+GLuint LoadShader(const char* shaderCode, GLenum shaderType);
+void InitGLSLContext(SDL_Window*& glslWindow, SDL_GLContext& glslContext, 
+            std::__1::__fs::filesystem::path shaderPath, int windowWidth, int windowHeight);
+GLuint CreateShaderProgram(const char* vertexShaderCode, const char* fragmentShaderCode);
+void HandleGlslWindowEvents(SDL_Event& event, bool* isRunning, SDL_Window* glslWindow, int& windowWidth, int& windowHeight, 
+            float& mouseX, float& mouseY, float& mouseClickX, float& mouseClickY, bool& mouseDown, GLuint iResolutionLocation, 
+            bool* ctr_mouse, bool* ctr_play, GLint& iTimeLocation);
+float GetCurrentTime(Uint32* reset_time);
+// void SetCurrentTime(float currentTime);
+void RenderGLSLWindow(SDL_Window* window, GLuint shaderProgram, int& windowWidth, int& windowHeight, 
+            float& mouseX, float& mouseY, float& mouseClickX, float& mouseClickY, bool& mouseDown, 
+            GLuint iResolutionLocation, GLuint iMouseLocation, GLuint iTimeLocation, GLuint* VAO, 
+            Uint32* reset_time, bool* ctr_play);
+
+void StartGLSLWindow(SDL_Window* glslWindow, SDL_GLContext glslContext, int windowWidth, int windowHeight, 
+            GLuint shaderProgram, SDL_Window* menuWindow, SDL_GLContext menuContext, ImGuiContext* imGUIContext, 
+            std::string& openFilename);
+
+void CleanupGLSL(SDL_Window* glslWindow, SDL_GLContext glslContext, GLuint * VAO, GLuint * VBO);
