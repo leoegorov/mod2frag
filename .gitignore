@@ -1,5 +1,7 @@
 **/.DS_Store
 **/.vscode
+**/SDL2.framework
 **/build/*
 **/*.o
 **/mod2frag
+/imguiscale.png
