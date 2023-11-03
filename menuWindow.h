@@ -22,5 +22,5 @@ void RenderMenuWindow(SDL_Window* menuWindow, SDL_GLContext menuContext, ImGuiCo
             bool* ctr_play, bool* ctr_mouse, Uint32* reset_time, bool* isRunning, std::string& openFilename);
 // bool getCtrPlay();
 // bool getCtrMouse();
-void OpenFileDialog(std::string& openFilename);
+void OpenFileDialog(std::string& openFilename, bool* isRunning);
 void DeleteImGui();

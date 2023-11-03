@@ -140,9 +140,7 @@ void RenderMenuWindow(SDL_Window* menuWindow, SDL_GLContext menuContext, ImGuiCo
     ImGui::Separator();
 
     if (ImGui::Button("Open shader file")) {
-        OpenFileDialog(openFilename);
-        std::cout << "Selected file: " << openFilename << std::endl;
-        *isRunning = false;
+        OpenFileDialog(openFilename, isRunning);
     }
 
     // End the window
@@ -154,7 +152,7 @@ void RenderMenuWindow(SDL_Window* menuWindow, SDL_GLContext menuContext, ImGuiCo
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 }
 
-void OpenFileDialog(std::string& openFilename) {
+void OpenFileDialog(std::string& openFilename, bool* isRunning) {
     nfdchar_t *outPath = NULL;
     const nfdchar_t *defaultDir = openFilename.c_str();
     nfdresult_t result = NFD_OpenDialog( "frag;glsl", defaultDir, &outPath );
@@ -164,6 +162,8 @@ void OpenFileDialog(std::string& openFilename) {
         puts(outPath);
         openFilename = outPath;
         free(outPath);
+        std::cout << "Selected file: " << openFilename << std::endl;
+        *isRunning = false;
     }
     else if ( result == NFD_CANCEL )
     {
