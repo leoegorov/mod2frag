@@ -54,6 +54,7 @@ bundle: all
 	cp vertex_shader.glsl "./build/$(APP_NAME).app/Contents/Resources/"
 
 # install_name_tool -change @executable_path/../Frameworks/SDL2.framework/Versions/A/SDL2 @executable_path/../Resources/SDL2.framework/Versions/A/SDL2 ./build/$(APP_NAME).app/Contents/MacOS/$(OUT)
+# hdiutil create -volname "Mod2Frag" -srcfolder Mod2Frag.app -ov -format UDZO Mod2Frag.dmg
 
 run: bundle
 	open ./build/$(APP_NAME).app

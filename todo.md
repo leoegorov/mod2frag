@@ -22,6 +22,15 @@ COMPILE HINTS
 // clang++ main.cpp menuWindow.cpp glslWindow.cpp ./glad/src/glad.c ./imgui-1.89.9/imgui.cpp ./imgui-1.89.9/imgui_demo.cpp ./imgui-1.89.9/imgui_draw.cpp ./imgui-1.89.9/imgui_tables.cpp ./imgui-1.89.9/imgui_widgets.cpp ./imgui-1.89.9/backends/imgui_impl_opengl3.cpp ./imgui-1.89.9/backends/imgui_impl_sdl2.cpp -o myOpenGLApp -std=c++11 -lSDL2 -ldl -I /usr/portage/media-libs/libsdl2/files -I ./glad/include -I ./imgui-1.89.9 -I ./imgui-1.89.9/backends
 ```
 
+List LC_RPATH
+=====
+```
+otool -l build/Mod2Frag.app/Contents/MacOS/mod2frag | grep -A2 LC_RPATH
+List dependent libraries
+otool -L build/Mod2Frag.app/Contents/MacOS/mod2frag
+List
+```
+
 GLSL
 =====
 
@@ -80,5 +89,150 @@ float DrawPoint(vec3 ro, vec3 rd, vec3 p) {
     float d = DistLine(ro, rd, p);
         d = smoothstep(.06, .05, d);
         return d;
+}
+```
+
+SDL event example
+=====
+```
+(SDL_Event) {
+  type = 32512
+  common = (type = 32512, timestamp = 14194)
+  display = {
+    type = 32512
+    timestamp = 14194
+    display = 0
+    event = '\0'
+    padding1 = '\0'
+    padding2 = '\0'
+    padding3 = '\0'
+    data1 = 0
+  }
+  window = {
+    type = 32512
+    timestamp = 14194
+    windowID = 0
+    event = '\0'
+    padding1 = '\0'
+    padding2 = '\0'
+    padding3 = '\0'
+    data1 = 0
+    data2 = 0
+  }
+  key = {
+    type = 32512
+    timestamp = 14194
+    windowID = 0
+    state = '\0'
+    repeat = '\0'
+    padding2 = '\0'
+    padding3 = '\0'
+    keysym = (scancode = SDL_SCANCODE_UNKNOWN, sym = 0, mod = 0, unused = 0)
+  }
+  edit = (type = 32512, timestamp = 14194, windowID = 0, text = "", start = 0, length = 0)
+  editExt = (type = 32512, timestamp = 14194, windowID = 0, text = 0x0000000000000000, start = 0, length = 0)
+  text = (type = 32512, timestamp = 14194, windowID = 0, text = "")
+  motion = (type = 32512, timestamp = 14194, windowID = 0, which = 0, state = 0, x = 0, y = 0, xrel = 0, yrel = 0)
+  button = {
+    type = 32512
+    timestamp = 14194
+    windowID = 0
+    which = 0
+    button = '\0'
+    state = '\0'
+    clicks = '\0'
+    padding1 = '\0'
+    x = 0
+    y = 0
+  }
+  wheel = {
+    type = 32512
+    timestamp = 14194
+    windowID = 0
+    which = 0
+    x = 0
+    y = 0
+    direction = 0
+    preciseX = 0
+    preciseY = 0
+    mouseX = 0
+    mouseY = 0
+  }
+  jaxis = {
+    type = 32512
+    timestamp = 14194
+    which = 0
+    axis = '\0'
+    padding1 = '\0'
+    padding2 = '\0'
+    padding3 = '\0'
+    value = 0
+    padding4 = 0
+  }
+  jball = {
+    type = 32512
+    timestamp = 14194
+    which = 0
+    ball = '\0'
+    padding1 = '\0'
+    padding2 = '\0'
+    padding3 = '\0'
+    xrel = 0
+    yrel = 0
+  }
+  jhat = (type = 32512, timestamp = 14194, which = 0, hat = '\0', value = '\0', padding1 = '\0', padding2 = '\0')
+  jbutton = (type = 32512, timestamp = 14194, which = 0, button = '\0', state = '\0', padding1 = '\0', padding2 = '\0')
+  jdevice = (type = 32512, timestamp = 14194, which = 0)
+  jbattery = (type = 32512, timestamp = 14194, which = 0, level = SDL_JOYSTICK_POWER_EMPTY)
+  caxis = {
+    type = 32512
+    timestamp = 14194
+    which = 0
+    axis = '\0'
+    padding1 = '\0'
+    padding2 = '\0'
+    padding3 = '\0'
+    value = 0
+    padding4 = 0
+  }
+  cbutton = (type = 32512, timestamp = 14194, which = 0, button = '\0', state = '\0', padding1 = '\0', padding2 = '\0')
+  cdevice = (type = 32512, timestamp = 14194, which = 0)
+  ctouchpad = (type = 32512, timestamp = 14194, which = 0, touchpad = 0, finger = 0, x = 0, y = 0, pressure = 0)
+  csensor = {
+    type = 32512
+    timestamp = 14194
+    which = 0
+    sensor = 0
+    data = ([0] = 0, [1] = 0, [2] = 0)
+    timestamp_us = 0
+  }
+  adevice = {
+    type = 32512
+    timestamp = 14194
+    which = 0
+    iscapture = '\0'
+    padding1 = '\0'
+    padding2 = '\0'
+    padding3 = '\0'
+  }
+  sensor = {
+    type = 32512
+    timestamp = 14194
+    which = 0
+    data = ([0] = 0, [1] = 0, [2] = 0, [3] = 0, [4] = 0, [5] = 0)
+    timestamp_us = 0
+  }
+  quit = (type = 32512, timestamp = 14194)
+  user = (type = 32512, timestamp = 14194, windowID = 0, code = 0, data1 = 0x0000000000000000, data2 = 0x0000000000000000)
+  syswm = {
+    type = 32512
+    timestamp = 14194
+    msg = nullptr
+  }
+  tfinger = (type = 32512, timestamp = 14194, touchId = 0, fingerId = 0, x = 0, y = 0, dx = 0, dy = 0, pressure = 0, windowID = 0)
+  mgesture = (type = 32512, timestamp = 14194, touchId = 0, dTheta = 0, dDist = 0, x = 0, y = 0, numFingers = 0, padding = 0)
+  dgesture = (type = 32512, timestamp = 14194, touchId = 0, gestureId = 0, numFingers = 0, error = 0, x = 0, y = 0)
+  drop = (type = 32512, timestamp = 14194, file = 0x0000000000000000, windowID = 0)
+  padding = "\0\U0000007f\0\0r7"
 }
 ```
