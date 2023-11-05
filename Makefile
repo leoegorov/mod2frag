@@ -13,9 +13,9 @@ INCLUDE = -I ./SDL2.framework/Headers -I ./glad/include \
 			-I ./nativefiledialog/src -I ./nativefiledialog/src/include
 FRAMEWORKS = -F /Library/Frameworks \
 			-framework SDL2 -framework AppKit -framework CoreFoundation
-SDL = ./SDL2.framework
 RPATH = -rpath @executable_path/../Frameworks
 IFR = $(INCLUDE) $(FRAMEWORKS) $(RPATH)
+SDL = ./SDL2.framework
 
 MACOSARMOBJ = $(SRC_C:.c=.macosarm.o) $(SRC_CPP:.cpp=.macosarm.o) $(SRC_OBJC:.m=.macosarm.o)
 MACOSX64OBJ = $(SRC_C:.c=.macosx64.o) $(SRC_CPP:.cpp=.macosx64.o) $(SRC_OBJC:.m=.macosx64.o)
@@ -30,11 +30,11 @@ all: run_macos_arm
 	$(C) $(IFR) -c $< -o $@ -g
 %.macosarm.o: %.cpp
 	$(CC) -std=c++11 $(IFR) -c $< -o $@ -g
-build_macos_arm: $(MACOSARMOBJ)
+link_macos_arm: $(MACOSARMOBJ)
 	$(CC) $(MACOSARMOBJ) -o $(OUT) $(IFR)
 debug_macos_arm: $(MACOSARMOBJ)
 	$(CC) $(MACOSARMOBJ) -o $(OUT) $(IFR) -g -O0
-bundle_macos_arm: build_macos_arm
+bundle_macos_arm: link_macos_arm
 	mkdir -p "./build/$(OUT).app"/Contents/{MacOS,Frameworks,Resources}
 	cp -R "$(SDL)" "./build/$(OUT).app/Contents/Frameworks/"
 	cp Info.plist "./build/$(OUT).app/Contents/"
@@ -46,16 +46,16 @@ run_macos_arm: bundle_macos_arm
 	open ./build/$(OUT).app
 
 %.macosx64.o: %.c
-	$(C) $(IFR) -c $< -o $@ -g
+	$(C) -arch x86_64 $(IFR) -c $< -o $@ -g
 %.macosx64.o: %.m
-	$(C) $(IFR) -c $< -o $@ -g
+	$(C) -arch x86_64 $(IFR) -c $< -o $@ -g
 %.macosx64.o: %.cpp
-	$(CC) -std=c++11 $(IFR) -c $< -o $@ -g
-build_macos_x64: $(MACOSX64OBJ)
-	$(CC) $(MACOSX64OBJ) -o $(OUT) $(IFR)
+	$(CC) -arch x86_64 -std=c++11 $(IFR) -c $< -o $@ -g
+link_macos_x64: $(MACOSX64OBJ)
+	$(CC) -arch x86_64 $(MACOSX64OBJ) -o $(OUT) $(IFR)
 debug_macos_x64: $(MACOSX64OBJ)
-	$(CC) $(MACOSX64OBJ) -o $(OUT) $(IFR) -g -O0
-bundle_macos_x64: build_macos_x64
+	$(CC) -arch x86_64 $(MACOSX64OBJ) -o $(OUT) $(IFR) -g -O0
+bundle_macos_x64: link_macos_x64
 	mkdir -p "./build/$(OUT).app"/Contents/{MacOS,Frameworks,Resources}
 	cp -R "$(SDL)" "./build/$(OUT).app/Contents/Frameworks/"
 	cp Info.plist "./build/$(OUT).app/Contents/"
