@@ -1,16 +1,18 @@
 OUT = mod2frag
 C   = clang
 CC  = clang++
+export MACOSX_DEPLOYMENT_TARGET = 10.15
 
 SRC_C    = $(wildcard *.c) ./glad/src/glad.c ./nativefiledialog/src/nfd_common.c
-SRC_CPP  = $(wildcard *.cpp) $(wildcard ./imgui-1.89.9/*.cpp) $(wildcard ./imgui-1.89.9/backends/imgui_impl_opengl3.cpp ./imgui-1.89.9/backends/imgui_impl_sdl2.cpp)
+SRC_CPP  = $(wildcard *.cpp) $(wildcard ./imgui-1.89.9/*.cpp) \
+			$(wildcard ./imgui-1.89.9/backends/imgui_impl_opengl3.cpp ./imgui-1.89.9/backends/imgui_impl_sdl2.cpp)
 SRC_OBJC = $(wildcard *.m) ./nativefiledialog/src/nfd_cocoa.m
 
 INCLUDE = -I ./SDL2.framework/Headers -I ./glad/include \
-		-I ./imgui-1.89.9 -I ./imgui-1.89.9/backends \
-		-I ./nativefiledialog/src -I ./nativefiledialog/src/include
+			-I ./imgui-1.89.9 -I ./imgui-1.89.9/backends \
+			-I ./nativefiledialog/src -I ./nativefiledialog/src/include
 FRAMEWORKS = -F /Library/Frameworks \
-		-framework SDL2 -framework AppKit -framework CoreFoundation
+			-framework SDL2 -framework AppKit -framework CoreFoundation
 SDL = ./SDL2.framework
 RPATH = -rpath @executable_path/../Frameworks
 IFR = $(INCLUDE) $(FRAMEWORKS) $(RPATH)
