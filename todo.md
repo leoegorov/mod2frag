@@ -2,8 +2,11 @@ BEFORE DEPLOYING
 =====
 
 - [x] bundle frameworks in local directory and build with ``-rpath @loader_path/Frameworks``
-- [ ] macos automate build
-- [ ] cross compile to linux / win
+- [x] macos automate build
+- [x] cross compile to linux / win
+- [ ] lin + win: file reader
+- [ ] lin + win: file picker interface fix 
+- [ ] win: fix unicode representation
 - [ ] document build instructions
 - [ ] write something about it on gitlab
 - [ ] models: cgns import
@@ -12,6 +15,7 @@ BEFORE DEPLOYING
 
 COMPILE HINTS
 =====
+## linux build
 ```
 // On linux compile with:
 // g++ -std=c++17 main.cpp glad/src/glad.c -I./glad/include -o prog -lSDL2 -ldl
@@ -20,6 +24,12 @@ COMPILE HINTS
 //
 // up-new (gentoo):
 // clang++ main.cpp menuWindow.cpp glslWindow.cpp ./glad/src/glad.c ./imgui-1.89.9/imgui.cpp ./imgui-1.89.9/imgui_demo.cpp ./imgui-1.89.9/imgui_draw.cpp ./imgui-1.89.9/imgui_tables.cpp ./imgui-1.89.9/imgui_widgets.cpp ./imgui-1.89.9/backends/imgui_impl_opengl3.cpp ./imgui-1.89.9/backends/imgui_impl_sdl2.cpp -o myOpenGLApp -std=c++11 -lSDL2 -ldl -I /usr/portage/media-libs/libsdl2/files -I ./glad/include -I ./imgui-1.89.9 -I ./imgui-1.89.9/backends
+```
+
+## mingw sdl source paths on macos:
+```
+/usr/local/i686-w64-mingw32
+/usr/local/x86_64-w64-mingw32
 ```
 
 List LC_RPATH
@@ -31,7 +41,7 @@ otool -L build/Mod2Frag.app/Contents/MacOS/mod2frag
 List
 ```
 
-GLSL
+GLSL shader code example
 =====
 
 ```
