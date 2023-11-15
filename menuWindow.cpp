@@ -1,7 +1,7 @@
 #include "glslWindow.h"
 #include "menuWindow.h"
 
-//#include "nfd.h"
+//#include "nfd.h"    // TODO fix mingw
 
 const char* glsl_version = "#version 150";
 
@@ -132,7 +132,7 @@ void RenderMenuWindow(SDL_Window* menuWindow, SDL_GLContext menuContext, ImGuiCo
     if (ImGui::Button("Reset animation")) {
         *reset_time = SDL_GetTicks() / 1000.0f;  // Store the current tick count.
         // std::cout << "Reset time in menuWindow: " << *reset_time << std::endl;
-        // float currentTime = GetCurrentTime(reset_time);
+        // float currentTime = GetElapsedTime(reset_time);
         // SetCurrentTime(currentTime);
     }
 
@@ -140,7 +140,7 @@ void RenderMenuWindow(SDL_Window* menuWindow, SDL_GLContext menuContext, ImGuiCo
     ImGui::Separator();
 
     if (ImGui::Button("Open shader file")) {
-        // OpenFileDialog(openFilename, isRunning);    // TODO fix NFD on linux
+        // OpenFileDialog(openFilename, isRunning);    // TODO fix mingw
     }
 
     // End the window

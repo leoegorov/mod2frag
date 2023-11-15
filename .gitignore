@@ -4,4 +4,6 @@
 **/build/*
 **/*.o
 **/mod2frag
+**/mod2frag.exe
+**/mod2frag-win.zip
 /imguiscale.png

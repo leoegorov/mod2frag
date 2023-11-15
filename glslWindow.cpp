@@ -36,7 +36,8 @@ void InitGLSLContext(SDL_Window*& glslWindow, SDL_GLContext& glslContext,
     SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER,1);
     SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE,24);
 
-    glslWindow = SDL_CreateWindow(shaderPath.c_str(),  // TODO change
+    // glslWindow = SDL_CreateWindow(shaderPath.c_str(),  // TODO fix mingw
+    glslWindow = SDL_CreateWindow("shader [mingw]",
         20,
         20,
         windowWidth,
@@ -82,8 +83,8 @@ GLuint CreateShaderProgram(const char* vertexShaderCode, const char* fragmentSha
         // std::cerr << &errorLog[0] << std::endl;
 	std::cerr << "glGetProgramiv error" << std::endl;
 
-        // // Terminate, as the shader is not usable
-        // glDeleteShader(program);
+        // Terminate, as the shader is not usable
+        glDeleteProgram(program);
         return -1;
     }
 
@@ -129,7 +130,7 @@ void HandleGlslWindowEvents(SDL_Event& event, bool* isRunning, SDL_Window* glslW
     // }
 }
 
-float GetCurrentTime(Uint32* reset_time) {
+float GetElapsedTime(Uint32* reset_time) {
     return SDL_GetTicks() / 1000.0f - *reset_time;  // convert milliseconds to seconds, subtract reset_time
 }
 
@@ -142,7 +143,7 @@ void RenderGLSLWindow(SDL_Window* window, GLuint shaderProgram, int& windowWidth
             GLuint iResolutionLocation, GLuint iMouseLocation, GLuint iTimeLocation, GLuint* VAO, 
             Uint32* reset_time, bool* ctr_play) {
     if (*ctr_play) {
-        float currentTime = GetCurrentTime(reset_time);
+        float currentTime = GetElapsedTime(reset_time);
         glUniform1f(iTimeLocation, currentTime);  // TODO init once in set shader uniforms below ?
     }
     // else {

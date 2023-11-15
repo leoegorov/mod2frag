@@ -12,6 +12,10 @@
 #include <sstream>
 #include <string>
 #include <filesystem>
+// #include <CoreFoundation/CoreFoundation.h>  not mingw
+#ifdef _WIN32
+#include <windows.h>
+#endif
 #include "unistd.h"
 #include "imgui.h"
 
@@ -31,6 +35,20 @@ std::filesystem::path shaderPath = currentPath / shaderfilesDirName / defaultSha
 std::filesystem::path vertexShaderName("vertex_shader.glsl");
 std::filesystem::path vertexShaderPath = currentPath / vertexShaderName;
 
+// Convert filesystem path to string in a way that is safe for both Windows and Unix-like systems.
+std::string path_to_string(const std::filesystem::path& path) {
+    #ifdef _WIN32
+    // On Windows, convert from wchar_t to UTF-8
+    std::wstring wstr = path.wstring();
+    int size_needed = WideCharToMultiByte(CP_UTF8, 0, &wstr[0], (int)wstr.size(), NULL, 0, NULL, NULL);
+    std::string strTo(size_needed, 0);
+    WideCharToMultiByte(CP_UTF8, 0, &wstr[0], (int)wstr.size(), &strTo[0], size_needed, NULL, NULL);
+    return strTo;
+    #else
+    // On Unix-like systems, return the string representation directly
+    return path.string();
+    #endif
+}
 
 void InitPaths() {
     currentPath = std::filesystem::current_path();
@@ -52,6 +70,9 @@ std::string readShaderFromFile(const std::string& filename) {
     return buffer.str();
 }
 
+int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine, INT nCmdShow) {
+    main(0, NULL);
+}
 
 int main(int argc, char* argv[]){ 
 
@@ -66,6 +87,7 @@ int main(int argc, char* argv[]){
 
     // Change the working directory to the .app's resources path
     chdir(path);
+    #endif
     
     // Now you can use relative paths to access resources in the .app bundle.
     // currentPath = path;
@@ -96,13 +118,13 @@ int main(int argc, char* argv[]){
         // SHADER CODE
         // After SDL and OpenGL initialization
 
-        std::string vertexShaderCode = readShaderFromFile(vertexShaderPath);  
+        std::string vertexShaderCode = readShaderFromFile(path_to_string(vertexShaderPath));
         std::string fragmentShaderCode = "";
 
-        if (strlen(shaderPath.c_str()) > 1) {
-            std::cout << "strlen(shaderPath): " << strlen(shaderPath.c_str()) << "\n";
+        if (strlen(path_to_string(shaderPath).c_str()) > 1) {
+            std::cout << "strlen(shaderPath): " << strlen(path_to_string(shaderPath).c_str()) << "\n";
             std::cout << "Opening file: " << shaderPath << "\n";
-            fragmentShaderCode = readShaderFromFile(shaderPath);
+            fragmentShaderCode = readShaderFromFile(path_to_string(shaderPath));
         } 
         else {
             std::cout << "No shader path specified. Quitting.\n";
@@ -130,12 +152,12 @@ int main(int argc, char* argv[]){
         }
 
         // call StartGLSLWindow with openFilename for dialog to show shaderfilesDirPath
-        std::string openFilename = shaderfilesDirPath;
+        std::string openFilename = path_to_string(shaderfilesDirPath);
         StartGLSLWindow(glslWindow, glslContext, windowInitialX, windowInitialY, 
                     shaderProgram, menuWindow, menuContext, imGUIContext, openFilename);
-        shaderPath = openFilename.c_str();
+        shaderPath = path_to_string(openFilename.c_str());
         std::cout << "shaderPath: " << shaderPath << "\n";
-        if (strlen(shaderPath.c_str()) == 0) {
+        if (strlen(path_to_string(shaderPath).c_str()) == 0) {
             std::cout << "No shader path specified. Quitting.\n";
             return 0;
         }
@@ -149,7 +171,7 @@ int main(int argc, char* argv[]){
         
         SDL_Quit();
 
-    } while (strlen(shaderPath.c_str()) > 0);
+    } while (strlen(path_to_string(shaderPath).c_str()) > 0);
 
     return 0;
 }
