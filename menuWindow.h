@@ -8,7 +8,7 @@
 #endif
 // Include GLAD
 #include <glad/glad.h>
-//#include "nfd.h"
+// #include "nfd.h"
 #include <fstream>
 #include <sstream>
 #include <string>
@@ -23,5 +23,5 @@ void RenderMenuWindow(SDL_Window* menuWindow, SDL_GLContext menuContext, ImGuiCo
             bool* ctr_play, bool* ctr_mouse, Uint32* reset_time, bool* isRunning, std::string& openFilename);
 // bool getCtrPlay();
 // bool getCtrMouse();
-void OpenFileDialog(std::string& openFilename, bool* isRunning);
+// void OpenFileDialog(std::string& openFilename, bool* isRunning);
 void DeleteImGui();

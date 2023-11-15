@@ -26,6 +26,12 @@ clang++ main.cpp menuWindow.cpp glslWindow.cpp ./glad/src/glad.c ./imgui-1.89.9/
 /usr/local/x86_64-w64-mingw32
 ```
 
+## mingw sdl source paths on macos:
+```
+/usr/local/i686-w64-mingw32
+/usr/local/x86_64-w64-mingw32
+```
+
 List LC_RPATH
 =====
 ```

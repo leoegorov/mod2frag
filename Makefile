@@ -2,25 +2,33 @@ OUT = mod2frag
 C   = clang
 CC  = clang++
 export MACOSX_DEPLOYMENT_TARGET = 10.15
+WINCC = x86_64-w64-mingw32-g++
 
 SRC_C    = $(wildcard *.c) ./glad/src/glad.c ./nativefiledialog/src/nfd_common.c
 SRC_CPP  = $(wildcard *.cpp) $(wildcard ./imgui-1.89.9/*.cpp) \
 			$(wildcard ./imgui-1.89.9/backends/imgui_impl_opengl3.cpp ./imgui-1.89.9/backends/imgui_impl_sdl2.cpp)
 SRC_OBJC = $(wildcard *.m) ./nativefiledialog/src/nfd_cocoa.m
 
-INCLUDE = -I ./SDL2.framework/Headers -I ./glad/include \
-			-I ./imgui-1.89.9 -I ./imgui-1.89.9/backends \
-			-I ./nativefiledialog/src -I ./nativefiledialog/src/include
+INCLUDE = -I ./SDL2.framework/Headers \
+			-I /Users/leo/Documents/projects/cpp_dev/mod2frag/glad/include \
+			-I /Users/leo/Documents/projects/cpp_dev/mod2frag/imgui-1.89.9 \
+			-I /Users/leo/Documents/projects/cpp_dev/mod2frag/imgui-1.89.9/backends \
+			-I /Users/leo/Documents/projects/cpp_dev/mod2frag/nativefiledialog/src \
+			-I /Users/leo/Documents/projects/cpp_dev/mod2frag/nativefiledialog/src/include
 FRAMEWORKS = -F /Library/Frameworks \
 			-framework SDL2 -framework AppKit -framework CoreFoundation
 RPATH = -rpath @executable_path/../Frameworks
 IFR = $(INCLUDE) $(FRAMEWORKS) $(RPATH)
 INCLUDEADDLINUX = -I /usr/portage/media-libs/libsdl2/files -I ./glad/include -I ./imgui-1.89.9 -I ./imgui-1.89.9/backends -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/glib-2.0 -I/usr/lib64/glib-2.0/include -I/usr/lib64/libffi/include -I/usr/include/fribidi -I/usr/include/cairo -I/usr/include/pixman-1 -I/usr/include/freetype2 -I/usr/include/uuid -I/usr/include/libpng16 -I/usr/include/harfbuzz -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/gio-unix-2.0 -I/usr/include/atk-1.0 -I/usr/include/at-spi2-atk/2.0 -I/usr/include/dbus-1.0 -I/usr/lib64/dbus-1.0/include -I/usr/include/at-spi-2.0 -pthread -lgtk-3 -lgdk-3 -lpangocairo-1.0 -lpango-1.0 -latk-1.0 -lcairo-gobject -lcairo -lgdk_pixbuf-2.0 -lgio-2.0 -lgobject-2.0 -lglib-2.0
 SDL = ./SDL2.framework
+MINGW_PATH = /usr/local/x86_64-w64-mingw32
+MINGW_INCLUDE = $(MINGW_PATH)/include
+MINGW_LIB = $(MINGW_PATH)/lib
 
 MACOSARMOBJ = $(SRC_C:.c=.macosarm.o) $(SRC_CPP:.cpp=.macosarm.o) $(SRC_OBJC:.m=.macosarm.o)
 MACOSX64OBJ = $(SRC_C:.c=.macosx64.o) $(SRC_CPP:.cpp=.macosx64.o) $(SRC_OBJC:.m=.macosx64.o)
-OBJ         = $(MACOSARMOBJ) $(MACOSX64OBJ)
+WINX64OBJ   = $(SRC_C:.c=.win64.o) $(SRC_CPP:.cpp=.win64.o)
+OBJ         = $(MACOSARMOBJ) $(MACOSX64OBJ) $(WINX64OBJ)
 
 LINUXX64OBJ = main.cpp menuWindow.cpp glslWindow.cpp ./glad/src/glad.c ./imgui-1.89.9/imgui.cpp ./imgui-1.89.9/imgui_demo.cpp ./imgui-1.89.9/imgui_draw.cpp ./imgui-1.89.9/imgui_tables.cpp ./imgui-1.89.9/imgui_widgets.cpp ./imgui-1.89.9/backends/imgui_impl_opengl3.cpp ./imgui-1.89.9/backends/imgui_impl_sdl2.cpp  -lSDL2 -ldl -lgtk-3 -lgdk-3
 
@@ -69,6 +77,27 @@ bundle_macos_x64: link_macos_x64
 run_macos_x64: bundle_macos_x64
 	open ./build/$(OUT).app
 
+%.win64.o: %.c
+	$(WINCC) -I $(MINGW_INCLUDE) $(INCLUDE) -c $< -o $@ -g
+%.win64.o: %.cpp
+	$(WINCC) -std=c++17 -I $(MINGW_INCLUDE) $(INCLUDE) -c $< -o $@ -g
+link_win_x64: $(WINX64OBJ)
+	$(WINCC) $(WINX64OBJ) -o ./build/$(OUT) -L $(MINGW_LIB) \
+	-static-libgcc -static-libstdc++ \
+	-Wl,-Bstatic -lstdc++ -lwinpthread -lSDL2main -lSDL2 -Wl,-Bdynamic \
+	-lglu32 -lopengl32 -lwinmm -lole32 -loleaut32 -limm32 \
+	-mwindows -lsetupapi -lversion -lcfgmgr32 \
+	 $(INCLUDE) 
+bundle_win_x64: link_win_x64
+	mkdir -p "./build/$(OUT)-win"
+#	cp -r "$(MINGW_PATH)/bin/SDL2.dll" "./build/$(OUT)-win/"
+#	cp -r "$(MINGW_PATH)/bin/libstdc++-6.dll" "./build/$(OUT)-win/"
+	cp "./build/$(OUT).exe" "./build/$(OUT)-win/"
+	cp -r ./shaderfiles "./build/$(OUT)-win/"
+	cp vertex_shader.glsl "./build/$(OUT)-win/"
+	zip -r "./build/$(OUT)-win.zip" "./build/$(OUT)-win"
+# -l SDL2_image
+
 build_linux_x64: $(LINUXX64OBJ)
 	$(CC) -std=c++17 $(LINUXX64OBJ) -o $(OUT) -ldl $(INCLUDE) $(INCLUDEADDLINUX) -v
 debug_linux_x64: $(LINUXX64OBJ)
@@ -78,5 +107,6 @@ run_linux_x64: build_linux_x64
 
 clean:
 	rm -f $(OUT) $(OBJ)
-	rm -rf "./build/$(APP_NAME).app"
+	rm -rf ./build/*
 	rm -f imgui.ini
+

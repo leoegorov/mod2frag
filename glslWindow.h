@@ -12,6 +12,8 @@
 #include <fstream>
 #include <sstream>
 #include <string>
+#include <filesystem>
+#include <vector>
 
 #include <filesystem>
 #include "imgui.h"
@@ -23,7 +25,7 @@ GLuint CreateShaderProgram(const char* vertexShaderCode, const char* fragmentSha
 void HandleGlslWindowEvents(SDL_Event& event, bool* isRunning, SDL_Window* glslWindow, int& windowWidth, int& windowHeight, 
             float& mouseX, float& mouseY, float& mouseClickX, float& mouseClickY, bool& mouseDown, GLuint iResolutionLocation, 
             bool* ctr_mouse, bool* ctr_play, GLint& iTimeLocation);
-float GetCurrentTime(Uint32* reset_time);
+float GetElapsedTime(Uint32* reset_time);
 // void SetCurrentTime(float currentTime);
 void RenderGLSLWindow(SDL_Window* window, GLuint shaderProgram, int& windowWidth, int& windowHeight, 
             float& mouseX, float& mouseY, float& mouseClickX, float& mouseClickY, bool& mouseDown, 
