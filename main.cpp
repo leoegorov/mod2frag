@@ -70,9 +70,11 @@ std::string readShaderFromFile(const std::string& filename) {
     return buffer.str();
 }
 
+#ifdef _WIN32
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine, INT nCmdShow) {
     main(0, NULL);
 }
+#endif
 
 int main(int argc, char* argv[]){ 
 
