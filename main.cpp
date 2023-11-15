@@ -1,15 +1,17 @@
-// C++ Standard Libraries
 #include <iostream>
-// Third-party library
-#include <SDL2/SDL.h>  // win/linux
-// #include <SDL.h>  // mac
+#ifdef __APPLE__
+    #include <SDL.h> // For macOS
+    #include <CoreFoundation/CoreFoundation.h>
+#else
+    #include <SDL2/SDL.h> // For other platforms
+#endif
+
 // Include GLAD
 #include <glad/glad.h>
 #include <fstream>
 #include <sstream>
 #include <string>
 #include <filesystem>
-//#include <CoreFoundation/CoreFoundation.h>
 #include "unistd.h"
 #include "imgui.h"
 

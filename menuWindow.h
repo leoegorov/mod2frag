@@ -1,10 +1,11 @@
 #pragma once
 
-// C++ Standard Libraries
 #include <iostream>
-// Third-party library
-#include <SDL2/SDL.h>  // win/linux
-//#include <SDL.h>  // mac
+#ifdef __APPLE__
+    #include <SDL.h> // For macOS
+#else
+    #include <SDL2/SDL.h> // For other platforms
+#endif
 // Include GLAD
 #include <glad/glad.h>
 //#include "nfd.h"
