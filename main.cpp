@@ -21,17 +21,17 @@
 int windowInitialX = 640;
 int windowInitialY = 480;
 
-std::__fs::filesystem::path currentPath = std::__fs::filesystem::current_path();
-std::__fs::filesystem::path shaderfilesDirName("shaderfiles");
-std::__fs::filesystem::path shaderfilesDirPath = currentPath / shaderfilesDirName;
-std::__fs::filesystem::path defaultShaderName("spiral.frag");
-std::__fs::filesystem::path shaderPath = currentPath / shaderfilesDirName / defaultShaderName;
-std::__fs::filesystem::path vertexShaderName("vertex_shader.glsl");
-std::__fs::filesystem::path vertexShaderPath = currentPath / vertexShaderName;
+std::filesystem::path currentPath = std::filesystem::current_path();
+std::filesystem::path shaderfilesDirName("shaderfiles");
+std::filesystem::path shaderfilesDirPath = currentPath / shaderfilesDirName;
+std::filesystem::path defaultShaderName("spiral.frag");
+std::filesystem::path shaderPath = currentPath / shaderfilesDirName / defaultShaderName;
+std::filesystem::path vertexShaderName("vertex_shader.glsl");
+std::filesystem::path vertexShaderPath = currentPath / vertexShaderName;
 
 
 void InitPaths() {
-    currentPath = std::__fs::filesystem::current_path();
+    currentPath = std::filesystem::current_path();
     shaderfilesDirPath = currentPath / shaderfilesDirName;
     shaderPath = shaderfilesDirPath / defaultShaderName;
     vertexShaderPath = currentPath / vertexShaderName;

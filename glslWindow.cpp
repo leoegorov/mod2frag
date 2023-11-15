@@ -19,7 +19,7 @@ GLuint LoadShader(const char* shaderCode, GLenum shaderType) {
 }
 
 void InitGLSLContext(SDL_Window*& glslWindow, SDL_GLContext& glslContext, 
-            std::__1::__fs::filesystem::path shaderPath, int windowWidth, int windowHeight) {
+            std::filesystem::path shaderPath, int windowWidth, int windowHeight) {
     // Initialize the video subsystem.
     // If it returns less than 1, then an
     // error code will be received.

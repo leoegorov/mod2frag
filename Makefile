@@ -29,7 +29,7 @@ all: run_macos_arm
 %.macosarm.o: %.m
 	$(C) $(IFR) -c $< -o $@ -g
 %.macosarm.o: %.cpp
-	$(CC) -std=c++11 $(IFR) -c $< -o $@ -g
+	$(CC) -std=c++17 $(IFR) -c $< -o $@ -g
 link_macos_arm: $(MACOSARMOBJ)
 	$(CC) $(MACOSARMOBJ) -o $(OUT) $(IFR)
 debug_macos_arm: $(MACOSARMOBJ)

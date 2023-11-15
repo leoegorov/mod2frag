@@ -16,7 +16,7 @@
 
 GLuint LoadShader(const char* shaderCode, GLenum shaderType);
 void InitGLSLContext(SDL_Window*& glslWindow, SDL_GLContext& glslContext, 
-            std::__1::__fs::filesystem::path shaderPath, int windowWidth, int windowHeight);
+            std::filesystem::path shaderPath, int windowWidth, int windowHeight);
 GLuint CreateShaderProgram(const char* vertexShaderCode, const char* fragmentShaderCode);
 void HandleGlslWindowEvents(SDL_Event& event, bool* isRunning, SDL_Window* glslWindow, int& windowWidth, int& windowHeight, 
             float& mouseX, float& mouseY, float& mouseClickX, float& mouseClickY, bool& mouseDown, GLuint iResolutionLocation, 
