@@ -71,18 +71,19 @@ GLuint CreateShaderProgram(const char* vertexShaderCode, const char* fragmentSha
     GLint linkStatus;
     glGetProgramiv(program, GL_LINK_STATUS, &linkStatus);
     if (!linkStatus) {
-        GLint maxLength = 0;
-        glGetShaderiv(program, GL_INFO_LOG_LENGTH, &maxLength);
+        // GLint maxLength = 0;
+        // glGetShaderiv(program, GL_INFO_LOG_LENGTH, &maxLength);
 
-        // The maxLength includes the NULL character
-        std::vector<GLchar> errorLog(maxLength);
-        glGetShaderInfoLog(program, maxLength, &maxLength, &errorLog[0]);
+        // // The maxLength includes the NULL character
+        // std::vector<GLchar> errorLog(maxLength);
+        // glGetShaderInfoLog(program, maxLength, &maxLength, &errorLog[0]);
 
-        // Log the error
-        std::cerr << &errorLog[0] << std::endl;
+        // // Log the error
+        // std::cerr << &errorLog[0] << std::endl;
+	std::cerr << "glGetProgramiv error" << std::endl;
 
-        // Terminate, as the shader is not usable
-        glDeleteShader(program);
+        // // Terminate, as the shader is not usable
+        // glDeleteShader(program);
         return -1;
     }
 

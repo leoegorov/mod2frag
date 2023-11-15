@@ -3,11 +3,11 @@
 // C++ Standard Libraries
 #include <iostream>
 // Third-party library
-// #include <SDL2/SDL.h>  // win/linux
-#include <SDL.h>  // mac
+#include <SDL2/SDL.h>  // win/linux
+//#include <SDL.h>  // mac
 // Include GLAD
 #include <glad/glad.h>
-#include "nfd.h"
+//#include "nfd.h"
 #include <fstream>
 #include <sstream>
 #include <string>

@@ -9,7 +9,7 @@
 #include <sstream>
 #include <string>
 #include <filesystem>
-#include <CoreFoundation/CoreFoundation.h>
+//#include <CoreFoundation/CoreFoundation.h>
 #include "unistd.h"
 #include "imgui.h"
 
@@ -53,6 +53,7 @@ std::string readShaderFromFile(const std::string& filename) {
 
 int main(int argc, char* argv[]){ 
 
+    #ifdef __APPLE__
     CFBundleRef mainBundle = CFBundleGetMainBundle();
     CFURLRef resourcesURL = CFBundleCopyResourcesDirectoryURL(mainBundle);
     char path[PATH_MAX];
@@ -66,6 +67,7 @@ int main(int argc, char* argv[]){
     
     // Now you can use relative paths to access resources in the .app bundle.
     // currentPath = path;
+    #endif
     InitPaths();
     std::cout << "Current Path: " << currentPath << std::endl;
     
