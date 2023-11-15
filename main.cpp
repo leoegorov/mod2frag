@@ -91,7 +91,7 @@ int main(int argc, char* argv[]){
     
     // Now you can use relative paths to access resources in the .app bundle.
     // currentPath = path;
-    #endif
+
     InitPaths();
     std::cout << "Current Path: " << currentPath << std::endl;
     
