@@ -1,7 +1,7 @@
 #include "glslWindow.h"
 #include "menuWindow.h"
 
-//#include "nfd.h"    // TODO fix mingw
+// #include "nfd.h"    // TODO fix mingw
 
 const char* glsl_version = "#version 150";
 
@@ -140,7 +140,7 @@ void RenderMenuWindow(SDL_Window* menuWindow, SDL_GLContext menuContext, ImGuiCo
     ImGui::Separator();
 
     if (ImGui::Button("Open shader file")) {
-        // OpenFileDialog(openFilename, isRunning);    // TODO fix mingw
+        OpenFileDialog(openFilename, isRunning);    // TODO fix mingw
     }
 
     // End the window
@@ -152,28 +152,28 @@ void RenderMenuWindow(SDL_Window* menuWindow, SDL_GLContext menuContext, ImGuiCo
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 }
 
-// void OpenFileDialog(std::string& openFilename, bool* isRunning) {
-//     nfdchar_t *outPath = NULL;
-//     const nfdchar_t *defaultDir = openFilename.c_str();
-//     nfdresult_t result = NFD_OpenDialog( "frag;glsl", defaultDir, &outPath );
-//     if ( result == NFD_OKAY )
-//     {
-//         puts("Success!");
-//         puts(outPath);
-//         openFilename = outPath;
-//         free(outPath);
-//         std::cout << "Selected file: " << openFilename << std::endl;
-//         *isRunning = false;
-//     }
-//     else if ( result == NFD_CANCEL )
-//     {
-//         puts("User pressed cancel.");
-//     }
-//     else 
-//     {
-//         printf("Error: %s\n", NFD_GetError() );
-//     }
-// }
+ void OpenFileDialog(std::string& openFilename, bool* isRunning) {
+     nfdchar_t *outPath = NULL;
+     const nfdchar_t *defaultDir = openFilename.c_str();
+     nfdresult_t result = NFD_OpenDialog( "frag;glsl", defaultDir, &outPath );
+     if ( result == NFD_OKAY )
+     {
+         puts("Success!");
+         puts(outPath);
+         openFilename = outPath;
+         free(outPath);
+         std::cout << "Selected file: " << openFilename << std::endl;
+         *isRunning = false;
+     }
+     else if ( result == NFD_CANCEL )
+     {
+         puts("User pressed cancel.");
+     }
+     else 
+     {
+         printf("Error: %s\n", NFD_GetError() );
+     }
+ }
 
 void DeleteImGui() {
     ImGui_ImplOpenGL3_Shutdown();

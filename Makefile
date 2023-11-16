@@ -8,13 +8,18 @@ SRC_C    = $(wildcard *.c) ./glad/src/glad.c ./nativefiledialog/src/nfd_common.c
 SRC_CPP  = $(wildcard *.cpp) $(wildcard ./imgui-1.89.9/*.cpp) \
 			$(wildcard ./imgui-1.89.9/backends/imgui_impl_opengl3.cpp ./imgui-1.89.9/backends/imgui_impl_sdl2.cpp)
 SRC_OBJC = $(wildcard *.m) ./nativefiledialog/src/nfd_cocoa.m
+SRC_LIN_C   = ./nativefiledialog/src/nfd_common.c ./nativefiledialog/src/nfd_gtk.c
+SRC_LIN_CPP = main.cpp menuWindow.cpp glslWindow.cpp ./glad/src/glad.c ./imgui-1.89.9/imgui.cpp ./imgui-1.89.9/imgui_demo.cpp ./imgui-1.89.9/imgui_draw.cpp ./imgui-1.89.9/imgui_tables.cpp ./imgui-1.89.9/imgui_widgets.cpp ./imgui-1.89.9/backends/imgui_impl_opengl3.cpp ./imgui-1.89.9/backends/imgui_impl_sdl2.cpp   -lSDL2 -ldl -lgtk-3 -lgdk-3
+
 
 INCLUDE = -I ./SDL2.framework/Headers \
 			-I /Users/leo/Documents/projects/cpp_dev/mod2frag/glad/include \
 			-I /Users/leo/Documents/projects/cpp_dev/mod2frag/imgui-1.89.9 \
 			-I /Users/leo/Documents/projects/cpp_dev/mod2frag/imgui-1.89.9/backends \
-			-I /Users/leo/Documents/projects/cpp_dev/mod2frag/nativefiledialog/src \
-			-I /Users/leo/Documents/projects/cpp_dev/mod2frag/nativefiledialog/src/include
+			-I $(PWD)/nativefiledialog/src \
+			-I $(PWD)/nativefiledialog/src/include \
+#			-I /Users/leo/Documents/projects/cpp_dev/mod2frag/nativefiledialog/src \
+#			-I /Users/leo/Documents/projects/cpp_dev/mod2frag/nativefiledialog/src/include \
 FRAMEWORKS = -F /Library/Frameworks \
 			-framework SDL2 -framework AppKit -framework CoreFoundation
 RPATH = -rpath @executable_path/../Frameworks
@@ -28,9 +33,9 @@ MINGW_LIB = $(MINGW_PATH)/lib
 MACOSARMOBJ = $(SRC_C:.c=.macosarm.o) $(SRC_CPP:.cpp=.macosarm.o) $(SRC_OBJC:.m=.macosarm.o)
 MACOSX64OBJ = $(SRC_C:.c=.macosx64.o) $(SRC_CPP:.cpp=.macosx64.o) $(SRC_OBJC:.m=.macosx64.o)
 WINX64OBJ   = $(SRC_C:.c=.win64.o) $(SRC_CPP:.cpp=.win64.o)
-OBJ         = $(MACOSARMOBJ) $(MACOSX64OBJ) $(WINX64OBJ)
+LINX64OBJ   = $(SRC_LIN_C:.c=.linx64.o)
+OBJ         = $(MACOSARMOBJ) $(MACOSX64OBJ) $(WINX64OBJ) $(LINX64OBJ)
 
-LINUXX64OBJ = main.cpp menuWindow.cpp glslWindow.cpp ./glad/src/glad.c ./imgui-1.89.9/imgui.cpp ./imgui-1.89.9/imgui_demo.cpp ./imgui-1.89.9/imgui_draw.cpp ./imgui-1.89.9/imgui_tables.cpp ./imgui-1.89.9/imgui_widgets.cpp ./imgui-1.89.9/backends/imgui_impl_opengl3.cpp ./imgui-1.89.9/backends/imgui_impl_sdl2.cpp  -lSDL2 -ldl -lgtk-3 -lgdk-3
 
 .PHONY: run_macos all clean
 all: run_macos_x64
@@ -98,10 +103,12 @@ bundle_win_x64: link_win_x64
 	zip -r "./build/$(OUT)-win.zip" "./build/$(OUT)-win"
 # -l SDL2_image
 
-build_linux_x64: $(LINUXX64OBJ)
-	$(CC) -std=c++17 $(LINUXX64OBJ) -o $(OUT) -ldl $(INCLUDE) $(INCLUDEADDLINUX) -v
-debug_linux_x64: $(LINUXX64OBJ)
-	$(CC) -std=c++17 $(LINUXX64OBJ) -o $(OUT) -ldl $(INCLUDE) $(INCLUDEADDLINUX) -v -g -O0
+%.linx64.o: %.c
+	$(C) $(INCLUDE) $(INCLUDEADDLINUX) -c $< -o $@ -v
+build_linux_x64: $(LINX64OBJ)
+	$(CC) -std=c++17 $(SRC_LIN_CPP) $(LINX64OBJ) -o $(OUT) -ldl $(INCLUDE) $(INCLUDEADDLINUX) -v
+debug_linux_x64: $(LINX64OBJ)
+	$(CC) -std=c++17 $(SRC_LIN_CPP) $(LINX64OBJ) -o $(OUT) -ldl $(INCLUDE) $(INCLUDEADDLINUX) -v -g -O0
 run_linux_x64: build_linux_x64
 	./$(OUT)
 
