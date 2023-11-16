@@ -4,9 +4,10 @@ CC  = clang++
 export MACOSX_DEPLOYMENT_TARGET = 10.15
 WINCC = x86_64-w64-mingw32-g++
 
-SRC_C    = $(wildcard *.c) ./glad/src/glad.c ./nativefiledialog/src/nfd_common.c
+SRC_C    = $(wildcard *.c) ./glad/src/glad.c ./nativefiledialog/src/nfd_common.c 
 SRC_CPP  = $(wildcard *.cpp) $(wildcard ./imgui-1.89.9/*.cpp) \
-			$(wildcard ./imgui-1.89.9/backends/imgui_impl_opengl3.cpp ./imgui-1.89.9/backends/imgui_impl_sdl2.cpp)
+			$(wildcard ./imgui-1.89.9/backends/imgui_impl_opengl3.cpp ./imgui-1.89.9/backends/imgui_impl_sdl2.cpp) \
+			./nativefiledialog/src/nfd_win.cpp
 SRC_OBJC = $(wildcard *.m) ./nativefiledialog/src/nfd_cocoa.m
 SRC_LIN_C   = ./nativefiledialog/src/nfd_common.c ./nativefiledialog/src/nfd_gtk.c
 SRC_LIN_CPP = main.cpp menuWindow.cpp glslWindow.cpp ./glad/src/glad.c ./imgui-1.89.9/imgui.cpp ./imgui-1.89.9/imgui_demo.cpp ./imgui-1.89.9/imgui_draw.cpp ./imgui-1.89.9/imgui_tables.cpp ./imgui-1.89.9/imgui_widgets.cpp ./imgui-1.89.9/backends/imgui_impl_opengl3.cpp ./imgui-1.89.9/backends/imgui_impl_sdl2.cpp   -lSDL2 -ldl -lgtk-3 -lgdk-3
@@ -81,7 +82,7 @@ link_win_x64: $(WINX64OBJ)
 	$(WINCC) $(WINX64OBJ) -o ./build/$(OUT) -L $(MINGW_LIB) \
 	-static-libgcc -static-libstdc++ \
 	-Wl,-Bstatic -lstdc++ -lwinpthread -lSDL2main -lSDL2 -Wl,-Bdynamic \
-	-lglu32 -lopengl32 -lwinmm -lole32 -loleaut32 -limm32 \
+	-lglu32 -lopengl32 -lwinmm -lole32 -loleaut32 -limm32 -luuid \
 	-mwindows -lsetupapi -lversion -lcfgmgr32 \
 	 $(INCLUDE) 
 bundle_win_x64: link_win_x64
