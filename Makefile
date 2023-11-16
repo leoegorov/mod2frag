@@ -11,17 +11,8 @@ SRC_OBJC = $(wildcard *.m) ./nativefiledialog/src/nfd_cocoa.m
 SRC_LIN_C   = ./nativefiledialog/src/nfd_common.c ./nativefiledialog/src/nfd_gtk.c
 SRC_LIN_CPP = main.cpp menuWindow.cpp glslWindow.cpp ./glad/src/glad.c ./imgui-1.89.9/imgui.cpp ./imgui-1.89.9/imgui_demo.cpp ./imgui-1.89.9/imgui_draw.cpp ./imgui-1.89.9/imgui_tables.cpp ./imgui-1.89.9/imgui_widgets.cpp ./imgui-1.89.9/backends/imgui_impl_opengl3.cpp ./imgui-1.89.9/backends/imgui_impl_sdl2.cpp   -lSDL2 -ldl -lgtk-3 -lgdk-3
 
-
-INCLUDE = -I ./SDL2.framework/Headers \
-			-I /Users/leo/Documents/projects/cpp_dev/mod2frag/glad/include \
-			-I /Users/leo/Documents/projects/cpp_dev/mod2frag/imgui-1.89.9 \
-			-I /Users/leo/Documents/projects/cpp_dev/mod2frag/imgui-1.89.9/backends \
-			-I $(PWD)/nativefiledialog/src \
-			-I $(PWD)/nativefiledialog/src/include \
-#			-I /Users/leo/Documents/projects/cpp_dev/mod2frag/nativefiledialog/src \
-#			-I /Users/leo/Documents/projects/cpp_dev/mod2frag/nativefiledialog/src/include \
-FRAMEWORKS = -F /Library/Frameworks \
-			-framework SDL2 -framework AppKit -framework CoreFoundation
+INCLUDE = -I ./SDL2.framework/Headers -I ./glad/include -I ./imgui-1.89.9 -I ./imgui-1.89.9/backends -I ./nativefiledialog/src -I ./nativefiledialog/src/include
+FRAMEWORKS = -F /Library/Frameworks -framework SDL2 -framework AppKit -framework CoreFoundation
 RPATH = -rpath @executable_path/../Frameworks
 IFR = $(INCLUDE) $(FRAMEWORKS) $(RPATH)
 INCLUDEADDLINUX = -I /usr/portage/media-libs/libsdl2/files -I ./glad/include -I ./imgui-1.89.9 -I ./imgui-1.89.9/backends -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/glib-2.0 -I/usr/lib64/glib-2.0/include -I/usr/lib64/libffi/include -I/usr/include/fribidi -I/usr/include/cairo -I/usr/include/pixman-1 -I/usr/include/freetype2 -I/usr/include/uuid -I/usr/include/libpng16 -I/usr/include/harfbuzz -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/gio-unix-2.0 -I/usr/include/atk-1.0 -I/usr/include/at-spi2-atk/2.0 -I/usr/include/dbus-1.0 -I/usr/lib64/dbus-1.0/include -I/usr/include/at-spi-2.0 -pthread -lgtk-3 -lgdk-3 -lpangocairo-1.0 -lpango-1.0 -latk-1.0 -lcairo-gobject -lcairo -lgdk_pixbuf-2.0 -lgio-2.0 -lgobject-2.0 -lglib-2.0
