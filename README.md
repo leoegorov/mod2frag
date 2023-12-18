@@ -2,7 +2,7 @@
 
 ## Pre-built files
 
-see [releases](-/releases)
+see [releases](../../releases)
 
 ## Build instructions 
 
