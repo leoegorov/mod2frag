@@ -1,5 +1,9 @@
 # Model to shader file conversion and visualization tool (WIP) 
 
+## Pre-built 
+
+see [releases](./-/releases)
+
 ## Build instructions 
 
 ### MacOS
