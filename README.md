@@ -1,8 +1,8 @@
 # Model to shader file conversion and visualization tool (WIP) 
 
-## Pre-built 
+## Pre-built files
 
-see [releases](./-/releases)
+see [releases](-/releases)
 
 ## Build instructions 
 
